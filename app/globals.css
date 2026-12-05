@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sketchbook mode (light) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6efe0;
+  --paper-2: #efe5cf;
+  --ink: #1f1d1a;
+  --pencil: #6b665d;
+  --accent: #ea6a1f;
+  --line: rgba(31, 29, 26, 0.12);
+  --grid: rgba(31, 29, 26, 0.07);
+}
+
+/* Blueprint mode (dark) */
+.dark {
+  --paper: #0f2a4d;
+  --paper-2: #14335c;
+  --ink: #eaf2ff;
+  --pencil: #9fc0ea;
+  --accent: #4fd8f5;
+  --line: rgba(234, 242, 255, 0.18);
+  --grid: rgba(234, 242, 255, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-pencil: var(--pencil);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter);
+  --font-hand: var(--font-caveat);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ---- Sketch -> Ship reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: grayscale(1) contrast(0.8);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    filter 0.9s ease 0.35s;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* rough.js strokes draw themselves like pencil */
+.pencil path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.in .pencil path,
+.pencil.in path {
+  animation: draw 1.1s ease forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cursor::after {
+  content: "|";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Express view: strip effects, plain readable page */
+.express .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+.express .pencil {
+  display: none;
+}
+.express body,
+body.express {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .pencil path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .cursor::after {
+    animation: none;
+  }
+}
+
+/* easter egg: a football kicked across the page */
+@keyframes kick {
+  0% { transform: translate(-10vw, 0) rotate(0); }
+  50% { transform: translate(50vw, -40vh) rotate(540deg); }
+  100% { transform: translate(110vw, 0) rotate(1080deg); }
+}
+
+/* the sketched figure waves back */
+@keyframes wave-arm {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-22deg); }
+  75% { transform: rotate(14deg); }
+}
+.wave-arm {
+  animation: wave-arm 0.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-arm { animation: none; }
+}
+
+/* cover stickers pop onto the page, settling at their tilt */
+@keyframes sticker-pop {
+  0%   { opacity: 0; transform: scale(0.35) rotate(calc(var(--r) - 30deg)); }
+  70%  { opacity: 1; transform: scale(1.06) rotate(calc(var(--r) + 3deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker-pop { animation: none !important; opacity: 1; transform: rotate(var(--r)); }
+}
+
+/* Express view is plain and fast: no decoration */
+.express .sticker {
+  display: none;
 }
