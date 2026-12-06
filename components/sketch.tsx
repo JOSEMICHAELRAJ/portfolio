@@ -21,17 +21,34 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    let io: IntersectionObserver | undefined;
+    const start = () => {
+      io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            setSeen(true);
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.15 },
+      );
+      io.observe(el);
+    };
+    // Inside a deck page, wait until that page is the one being shown.
+    const page = el.closest<HTMLElement>("[data-deck-page]");
+    const ready = () => !page || page.dataset.current === "true";
+    const onTurn = () => {
+      if (ready() && !io) {
+        window.removeEventListener("deck:turned", onTurn);
+        start();
+      }
+    };
+    if (ready()) start();
+    else window.addEventListener("deck:turned", onTurn);
+    return () => {
+      window.removeEventListener("deck:turned", onTurn);
+      io?.disconnect();
+    };
   }, []);
 
   return (

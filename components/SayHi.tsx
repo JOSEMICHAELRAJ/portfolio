@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { WaveDetector, HAND_BONES } from "@/lib/wave";
 import { play } from "@/lib/sound";
+import { goToPage } from "@/lib/deck";
 
 type Phase = "ask" | "loading" | "live" | "error";
 
@@ -147,7 +148,7 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
             break;
           case "Pointing_Up":
             fire();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            goToPage("top");
             close();
             break;
           case "ILoveYou":

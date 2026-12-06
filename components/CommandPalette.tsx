@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { nav, projects, profile } from "@/content/portfolio";
+import { goToPage } from "@/lib/deck";
 
 type Cmd = { label: string; hint: string; run: () => void };
 
@@ -38,7 +39,7 @@ export default function CommandPalette({
   }, [open]);
 
   const cmds = useMemo<Cmd[]>(() => {
-    const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const go = (id: string) => () => goToPage(id);
     return [
       ...nav.map((n) => ({ label: `Go to ${n.label}`, hint: "section", run: go(n.id) })),
       { label: "Go to Draw on the canvas", hint: "section", run: go("canvas") },

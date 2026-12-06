@@ -14,6 +14,8 @@ export const profile = {
   resume: "/resume.pdf",
   // Hero portrait. Put your photo in /public (e.g. public/cover.jpg) and set photo: "/cover.jpg".
   photo: "/cover.jpg",
+  // Your hand-drawn self-portrait (About section). Put the image in /public and set e.g. "/self-portrait.jpg".
+  selfPortrait: "/self-portrait.jpg",
   photoCaption: "Jose Michael",
   bio: [
     "I'm a final-year B.Tech Information Technology student at Loyola-ICAM College of Engineering and Technology, Chennai (graduating April 2027).",
@@ -184,7 +186,12 @@ export const certifications = [
 ];
 
 /** TODO: add design samples you are allowed to show, e.g. { src: "/design/post1.jpg", caption: "Festival post" } */
-export const designs: { src: string; caption: string }[] = [];
+export const designs: { src: string; caption: string }[] = [
+  { src: "/designs/merry-christmas.jpg", caption: "Merry Christmas · DreamZone Tours & Travels" },
+  { src: "/designs/dream-tour.jpg", caption: "Escape to Your Dream Tour · travel packages" },
+  { src: "/designs/rameshwaram-trip.jpg", caption: "Rameshwaram Trip · services & packages" },
+  { src: "/designs/happy-new-year.jpg", caption: "Happy New Year 2026 · DreamZone" },
+];
 
 /** Shown on the "currently" sticky note. */
 export const now = {

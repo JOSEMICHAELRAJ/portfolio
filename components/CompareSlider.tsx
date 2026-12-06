@@ -7,10 +7,12 @@ export default function CompareSlider({
   sketch,
   shipped,
   label,
+  fill = false,
 }: {
   sketch: string;
   shipped: string;
   label: string;
+  fill?: boolean;
 }) {
   const [pct, setPct] = useState(50);
   const box = useRef<HTMLDivElement>(null);
@@ -24,7 +26,7 @@ export default function CompareSlider({
   return (
     <div
       ref={box}
-      className="relative aspect-video w-full select-none overflow-hidden rounded border-2 border-ink bg-paper2"
+      className={`relative ${fill ? "h-full" : "aspect-video"} w-full select-none overflow-hidden rounded border-2 border-ink bg-paper2`}
       onPointerDown={(e) => {
         dragging.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -36,13 +38,27 @@ export default function CompareSlider({
       aria-label={`${label}: sketch compared with shipped`}
     >
       {/* Shipped (full) */}
-      <Pane src={shipped} fallback="shipped screenshot goes here" tint="bg-paper" />
+      <Pane
+        src={shipped}
+        fallback="shipped screenshot goes here"
+        tint="bg-paper"
+      />
       {/* Sketch (clipped) */}
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
-        <Pane src={sketch} fallback="your pencil sketch goes here ✏️" tint="bg-paper2" />
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
+      >
+        <Pane
+          src={sketch}
+          fallback="your pencil sketch goes here ✏️"
+          tint="bg-paper2"
+        />
       </div>
 
-      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${pct}%` }}>
+      <div
+        className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent"
+        style={{ left: `${pct}%` }}
+      >
         <span className="absolute left-1/2 top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-accent text-sm text-paper">
           ⇆
         </span>
@@ -56,18 +72,37 @@ export default function CompareSlider({
         aria-label="Sketch to ship slider"
         className="sr-only"
       />
-      <span className="absolute left-2 top-2 font-hand text-lg text-ink">sketch</span>
-      <span className="absolute right-2 top-2 font-hand text-lg text-ink">shipped</span>
+      <span className="absolute left-2 top-2 font-hand text-lg text-ink">
+        sketch
+      </span>
+      <span className="absolute right-2 top-2 font-hand text-lg text-ink">
+        shipped
+      </span>
     </div>
   );
 }
 
-function Pane({ src, fallback, tint }: { src: string; fallback: string; tint: string }) {
+function Pane({
+  src,
+  fallback,
+  tint,
+}: {
+  src: string;
+  fallback: string;
+  tint: string;
+}) {
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+    <img
+      src={src}
+      alt=""
+      draggable={false}
+      className="absolute inset-0 h-full w-full object-cover"
+    />
   ) : (
-    <div className={`absolute inset-0 grid place-items-center p-6 text-center font-hand text-2xl text-pencil ${tint}`}>
+    <div
+      className={`absolute inset-0 grid place-items-center p-6 text-center font-hand text-2xl text-pencil ${tint}`}
+    >
       {fallback}
     </div>
   );

@@ -166,3 +166,134 @@ body.express {
 .express .sticker {
   display: none;
 }
+
+/* sketchbook cover: the tip bobs, and a ring pings around the toggle */
+@keyframes cord-bob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: 6px; }
+}
+.cord-bob { animation: cord-bob 2.2s ease-in-out infinite; }
+@keyframes cord-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.cord-ping { animation: cord-ping 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cord-bob, .cord-ping { animation: none; }
+}
+
+/* the mouse cursor is a pencil; its click point is the tip of the lead */
+html,
+body,
+a,
+button,
+label,
+summary,
+select,
+[role="button"],
+canvas,
+.cursor-pointer {
+  cursor: url("/pencil.png") 1 10, auto !important;
+}
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  cursor: text !important;
+}
+
+/* ---- page deck: every section is a full-screen page that flips up like the photo cover ---- */
+.deck {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  perspective: 2600px;
+  pointer-events: none;
+}
+.deck-page {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 2.6s cubic-bezier(0.62, 0, 0.22, 1) var(--d, 0ms),
+    box-shadow 2.6s ease var(--d, 0ms),
+    visibility 0s linear 0s;
+}
+.deck-page.flipped {
+  transform: rotateX(178deg);
+  visibility: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 2.6s cubic-bezier(0.62, 0, 0.22, 1) var(--d, 0ms),
+    box-shadow 2.6s ease var(--d, 0ms),
+    visibility 0s linear calc(2.6s + var(--d, 0ms));
+}
+/* the fold: while a page swings, light and shade ripple down it like paper bending over its hinge */
+.deck-page::after {
+  content: "";
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100dvh;
+  margin-top: -100dvh;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.06) 22%,
+    rgba(255, 255, 255, 0.34) 46%,
+    rgba(0, 0, 0, 0.12) 64%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+  background-size: 100% 220%;
+  animation: fold-down 2.6s cubic-bezier(0.62, 0, 0.22, 1) var(--d, 0ms) both;
+}
+.deck-page.flipped::after {
+  animation-name: fold-up;
+}
+@keyframes fold-up {
+  0% { opacity: 0; background-position: 0 0; }
+  45% { opacity: 1; background-position: 0 55%; }
+  100% { opacity: 0; background-position: 0 100%; }
+}
+@keyframes fold-down {
+  0% { opacity: 0; background-position: 0 100%; }
+  55% { opacity: 1; background-position: 0 45%; }
+  100% { opacity: 0; background-position: 0 0; }
+}
+.deck-instant .deck-page::after {
+  animation: none !important;
+}
+.deck-instant .deck-page,
+.deck-instant .deck-page.flipped {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-page,
+  .deck-page.flipped {
+    transition: none !important;
+  }
+  .deck-page::after {
+    animation: none !important;
+  }
+}
+
+/* the project description fades in when the booklet turns to another project */
+@keyframes desc-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.desc-in { animation: desc-in 0.5s ease 0.35s both; }
+@media (prefers-reduced-motion: reduce) { .desc-in { animation: none; } }
