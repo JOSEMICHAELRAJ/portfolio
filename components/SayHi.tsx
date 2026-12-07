@@ -22,7 +22,13 @@ const GESTURE_HELP: [string, string][] = [
  * Hidden feature: wave at your webcam and the site waves back.
  * Everything runs in the browser (MediaPipe); nothing is recorded or uploaded.
  */
-export default function SayHi({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function SayHi({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const video = useRef<HTMLVideoElement>(null);
@@ -72,7 +78,9 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
 
   const wave = useCallback(() => {
     setWaving(true);
-    setMessage("Hey! 👋 You just used the same kind of tech behind my Sign Language Emergency Communicator.");
+    setMessage(
+      "Hey! 👋 You just used the same kind of tech behind my Sign Language Emergency Communicator.",
+    );
     play("pop");
     window.setTimeout(() => setWaving(false), 3500);
   }, []);
@@ -88,10 +96,25 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
       el.srcObject = media;
       await el.play();
 
-      const { FilesetResolver, GestureRecognizer } = await import("@mediapipe/tasks-vision");
+      // MediaPipe prints harmless "INFO: ..." lines through console.error, which the Next dev
+      // overlay shows as errors. Drop just those.
+      if (!(console.error as { __mp?: boolean }).__mp) {
+        const orig = console.error;
+        const filtered = (...a: unknown[]) => {
+          if (typeof a[0] === "string" && a[0].startsWith("INFO:")) return;
+          orig.apply(console, a);
+        };
+        (filtered as { __mp?: boolean }).__mp = true;
+        console.error = filtered;
+      }
+      const { FilesetResolver, GestureRecognizer } =
+        await import("@mediapipe/tasks-vision");
       const fileset = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
       const recognizer = await GestureRecognizer.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: "/mediapipe/gesture_recognizer.task", delegate: "GPU" },
+        baseOptions: {
+          modelAssetPath: "/mediapipe/gesture_recognizer.task",
+          delegate: "GPU",
+        },
         runningMode: "VIDEO",
         numHands: 1,
       });
@@ -183,14 +206,25 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
         className="relative w-full max-w-xl rounded-lg border-2 border-ink bg-paper p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={close} aria-label="Close" className="absolute right-3 top-3 text-xl text-pencil hover:text-ink">
+        <button
+          onClick={close}
+          aria-label="Close"
+          className="absolute right-3 top-3 text-xl text-pencil hover:text-ink"
+        >
           ✕
         </button>
         <h2 className="font-hand text-3xl text-accent">Say hi in sign 🤟</h2>
 
         {/* The camera is mounted from the start so the stream can attach to it. */}
-        <div className={`relative mt-3 overflow-hidden rounded border-2 border-ink bg-black ${phase === "live" ? "" : "hidden"}`}>
-          <video ref={video} playsInline muted className="aspect-[4/3] w-full -scale-x-100 object-cover" />
+        <div
+          className={`relative mt-3 overflow-hidden rounded border-2 border-ink bg-black ${phase === "live" ? "" : "hidden"}`}
+        >
+          <video
+            ref={video}
+            playsInline
+            muted
+            className="aspect-[4/3] w-full -scale-x-100 object-cover"
+          />
           <canvas
             ref={overlay}
             width={640}
@@ -198,15 +232,17 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
             className="pointer-events-none absolute inset-0 h-full w-full -scale-x-100"
           />
           <span className="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> camera on
+            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />{" "}
+            camera on
           </span>
         </div>
 
         {phase === "ask" && (
           <div className="mt-3 space-y-3">
             <p>
-              Wave at your camera and the site waves back. It runs 100% in your browser using MediaPipe, the same
-              family of tech as my Sign Language project.{" "}
+              Wave at your camera and the site waves back. It runs 100% in your
+              browser using MediaPipe, the same family of tech as my Sign
+              Language project.{" "}
               <strong>Nothing is recorded or uploaded.</strong>
             </p>
             <div className="flex flex-wrap gap-3">
@@ -225,11 +261,16 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           </div>
         )}
-        {phase === "loading" && <p className="mt-3 text-pencil">Starting camera and loading the hand model…</p>}
+        {phase === "loading" && (
+          <p className="mt-3 text-pencil">
+            Starting camera and loading the hand model…
+          </p>
+        )}
         {phase === "error" && (
           <div className="mt-3 space-y-3">
             <p role="alert">
-              Couldn&apos;t use the camera (permission denied or no camera found). No problem, you can still say hi:
+              Couldn&apos;t use the camera (permission denied or no camera
+              found). No problem, you can still say hi:
             </p>
             <button
               onClick={wave}
@@ -241,15 +282,21 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
         )}
         {phase === "live" && (
           <div className="mt-3">
-            <p className="text-pencil">Wave your open hand, or try a gesture:</p>
+            <p className="text-pencil">
+              Wave your open hand, or try a gesture:
+            </p>
             <ul className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
               {GESTURE_HELP.map(([g, what]) => (
                 <li key={g}>
-                  <span className="font-semibold">{g}</span> <span className="text-pencil">→ {what}</span>
+                  <span className="font-semibold">{g}</span>{" "}
+                  <span className="text-pencil">→ {what}</span>
                 </li>
               ))}
             </ul>
-            <button onClick={close} className="mt-3 text-sm text-pencil underline underline-offset-4 hover:text-ink">
+            <button
+              onClick={close}
+              className="mt-3 text-sm text-pencil underline underline-offset-4 hover:text-ink"
+            >
               Turn camera off
             </button>
           </div>
@@ -258,10 +305,23 @@ export default function SayHi({ open, onClose }: { open: boolean; onClose: () =>
         {/* The site waves back */}
         {(waving || message) && (
           <div className="mt-4 flex items-center gap-4 border-t border-line pt-4">
-            <svg viewBox="0 0 100 120" className="h-24 w-20 shrink-0" fill="none" strokeWidth="4" strokeLinecap="round" style={{ stroke: "var(--ink)" }}>
+            <svg
+              viewBox="0 0 100 120"
+              className="h-24 w-20 shrink-0"
+              fill="none"
+              strokeWidth="4"
+              strokeLinecap="round"
+              style={{ stroke: "var(--ink)" }}
+            >
               <circle cx="50" cy="26" r="16" />
               <path d="M50 42 V84 M50 56 L26 74 M50 84 L34 114 M50 84 L66 114" />
-              <g className={waving ? "wave-arm" : ""} style={{ transformOrigin: "50px 56px", stroke: "var(--accent)" }}>
+              <g
+                className={waving ? "wave-arm" : ""}
+                style={{
+                  transformOrigin: "50px 56px",
+                  stroke: "var(--accent)",
+                }}
+              >
                 <path d="M50 56 L76 36" />
                 <path d="M76 36 L84 28 M76 36 L88 36 M76 36 L84 44" />
               </g>

@@ -162,10 +162,6 @@ export default function SketchGallery({ initial }: { initial: { src: string; cap
         </li>
       </ul>
       {msg && <p className="mt-4 text-sm text-red-500">{msg}</p>}
-      <p className="mt-8 text-sm text-pencil">
-        Sketches you add are saved in this browser only. To show them to everyone, add the files to the{" "}
-        <code className="font-mono">sketches</code> list in <code className="font-mono">content/portfolio.ts</code>.
-      </p>
     </>
   );
 }

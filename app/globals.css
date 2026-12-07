@@ -297,3 +297,20 @@ textarea {
 }
 .desc-in { animation: desc-in 0.5s ease 0.35s both; }
 @media (prefers-reduced-motion: reduce) { .desc-in { animation: none; } }
+
+/* the hand on the "press here to wave" button waves to catch the eye */
+@keyframes wave-hand {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(16deg); }
+  20% { transform: rotate(-12deg); }
+  30% { transform: rotate(16deg); }
+  40% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave-hand {
+  transform-origin: 70% 80%;
+  animation: wave-hand 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-hand { animation: none; }
+}

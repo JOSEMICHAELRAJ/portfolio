@@ -153,6 +153,7 @@ export default function ProjectBooklet({
                   <CompareSlider
                     sketch={pr.images.sketch}
                     shipped={pr.images.shipped}
+                    shippedBg={pr.images.shippedBg}
                     label={pr.short}
                     fill
                   />
@@ -266,11 +267,6 @@ export default function ProjectBooklet({
             {p.links.live && <a href={p.links.live}>Live ↗</a>}
             {p.links.code && <a href={p.links.code}>Code ↗</a>}
             {p.links.demo && <a href={p.links.demo}>Demo ↗</a>}
-            {!p.links.live && !p.links.code && (
-              <span className="font-hand text-lg font-normal text-pencil">
-                links coming soon ✏️
-              </span>
-            )}
           </div>
         </RoughBox>
       </div>

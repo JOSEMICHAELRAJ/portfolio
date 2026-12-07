@@ -8,11 +8,13 @@ export default function CompareSlider({
   shipped,
   label,
   fill = false,
+  shippedBg = "#0d1117",
 }: {
   sketch: string;
   shipped: string;
   label: string;
   fill?: boolean;
+  shippedBg?: string;
 }) {
   const [pct, setPct] = useState(50);
   const box = useRef<HTMLDivElement>(null);
@@ -42,6 +44,8 @@ export default function CompareSlider({
         src={shipped}
         fallback="shipped screenshot goes here"
         tint="bg-paper"
+        fit="contain"
+        bg={shippedBg}
       />
       {/* Sketch (clipped) */}
       <div
@@ -52,6 +56,8 @@ export default function CompareSlider({
           src={sketch}
           fallback="your pencil sketch goes here ✏️"
           tint="bg-paper2"
+          fit="contain"
+          bg="#ffffff"
         />
       </div>
 
@@ -72,10 +78,16 @@ export default function CompareSlider({
         aria-label="Sketch to ship slider"
         className="sr-only"
       />
-      <span className="absolute left-2 top-2 font-hand text-lg text-ink">
+      <span
+        className="absolute left-2 top-2 rounded-full bg-paper/90 px-2.5 font-hand text-lg text-ink shadow-sm transition-opacity duration-200"
+        style={{ opacity: pct > 14 ? 1 : 0 }}
+      >
         sketch
       </span>
-      <span className="absolute right-2 top-2 font-hand text-lg text-ink">
+      <span
+        className="absolute right-2 top-2 rounded-full bg-paper/90 px-2.5 font-hand text-lg text-ink shadow-sm transition-opacity duration-200"
+        style={{ opacity: pct < 86 ? 1 : 0 }}
+      >
         shipped
       </span>
     </div>
@@ -86,10 +98,14 @@ function Pane({
   src,
   fallback,
   tint,
+  fit = "cover",
+  bg,
 }: {
   src: string;
   fallback: string;
   tint: string;
+  fit?: "cover" | "contain";
+  bg?: string;
 }) {
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -97,7 +113,8 @@ function Pane({
       src={src}
       alt=""
       draggable={false}
-      className="absolute inset-0 h-full w-full object-cover"
+      className={`absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain pt-7" : "object-cover"}`}
+      style={bg ? { backgroundColor: bg } : undefined}
     />
   ) : (
     <div

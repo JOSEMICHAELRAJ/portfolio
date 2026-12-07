@@ -288,10 +288,13 @@ export default function Site() {
                     {/* Hidden feature entry point */}
                     <button
                       onClick={openWave}
-                      className="flex items-center gap-2 font-hand text-xl text-pencil transition hover:text-accent"
+                      className="flex items-center gap-2 rounded-full border-2 border-dashed border-accent bg-paper/70 px-4 py-1.5 font-hand text-xl text-accent shadow-sm transition hover:bg-accent hover:text-paper"
                       aria-label="Say hi in sign: wave at your webcam"
                     >
-                      <span className="text-3xl">✋</span> psst… wave at me
+                      <span className="wave-hand inline-block text-3xl">
+                        ✋
+                      </span>{" "}
+                      press here to wave
                     </button>
                   </Reveal>
                 </div>
@@ -471,7 +474,7 @@ export default function Site() {
                   </Reveal>
 
                   <Reveal delay={120} className="md:pt-8">
-                    <Note>stickers</Note>
+                    <Note>certificates</Note>
                     <div className="mt-2 flex flex-wrap gap-3">
                       {certifications.map((c, i) => (
                         <span
