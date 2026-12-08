@@ -75,6 +75,7 @@ export type Project = {
     features: string[];
     roadblocks: string[]; // TODO: add your real roadblocks
     learned: string[]; // TODO: add what you learned
+    note?: string; // small print at the end of the case study
   };
 };
 
@@ -122,7 +123,7 @@ export const projects: Project[] = [
         "Alerts not reaching the dashboard: two parts of the app each created their own alert manager. Alerts from the camera never reached the dashboard and couldn't be cancelled. I unified them into one manager.",
         "A cancel/send race: a cancel arriving at the exact moment the countdown expired could still send the alert. I fixed it and covered it with a regression test.",
         "Offline resilience: I separated temporary failures (network outage, rate limiting) from permanent ones (invalid number), so only the temporary ones are retried.",
-        "False positives: I added cooldowns, stable-hold requirements for signs, and a thumbs-up check that isn't confused with the similar-looking ASL letter \"A\".",
+        'False positives: I added cooldowns, stable-hold requirements for signs, and a thumbs-up check that isn\'t confused with the similar-looking ASL letter "A".',
       ],
       learned: [],
     },
@@ -187,32 +188,48 @@ export const projects: Project[] = [
     slug: "tara-lite",
     title: "TARA Lite",
     short: "TARA Lite",
-    pitch:
-      "A browser tool that walks junior automotive engineers through a first-pass Threat Analysis and Risk Assessment (UNECE R155) and exports a dated PDF.",
+    pitch: "Run your first automotive threat analysis in 5 minutes.",
     points: [
       "Live green / amber / red risk scoring from a 4×4 impact-feasibility matrix, with plain-English threat descriptions and mitigations.",
       "Pure HTML, CSS and JavaScript with client-side PDF export (jsPDF); deployed on GitHub Pages and Vercel.",
     ],
-    stack: ["JavaScript", "HTML5", "CSS3", "jsPDF", "GitHub Pages", "Vercel"],
+    stack: [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "jsPDF",
+      "jsPDF-AutoTable",
+      "JSON",
+      "GitHub Pages",
+      "Vercel",
+    ],
     links: { code: "", live: "", demo: "" },
-    images: { sketch: "", shipped: "" },
+    images: {
+      sketch: "/tara-flow.png",
+      shipped: "/tara-shipped.png",
+      shippedBg: "#0a0a0c",
+    },
     caseStudy: {
       problem:
-        "Threat Analysis and Risk Assessment under UNECE R155 can be intimidating for junior automotive engineers. TARA Lite guides them through a first pass in plain English.",
+        "Since July 2024, UNECE R155 has required every new vehicle sold in the EU to have a cybersecurity Threat Analysis and Risk Assessment (TARA). Suppliers now have to comply, but the tools that exist are expensive and built for experts. Junior engineers given their first TARA deadline have no easy place to start. I built the tool I wished I'd had when I was learning TARA.",
       approach: [
-        "A 4×4 impact-feasibility lookup matrix drives the risk score.",
-        "Live green / amber / red scoring updates as the user answers.",
-        "Plain-English threat descriptions and mitigation suggestions.",
-        "Everything runs client-side in HTML, CSS and JavaScript (ES2020), with jsPDF and jsPDF-AutoTable for the report.",
+        "Plain HTML, CSS and JavaScript, with no framework, no backend and no login. It runs entirely in the browser.",
+        "All threat data is in one JSON file I wrote myself, so adding components needs no code changes.",
+        'The interface uses a dark, glassy style with an animated "aurora" background, plus a light mode.',
+        "I built it spec-first: scope, then requirements (PRD), then a technical spec, then a build checklist, with each feature delivered as its own small commit.",
       ],
       features: [
-        "Guided first-pass TARA workflow",
-        "Live risk colour scoring",
-        "Mitigation suggestions",
-        "One-click dated PDF report",
+        "Pick a component: there are three vehicle systems, the Telematics Unit (TCU), the OTA Update Module and the Keyless Entry System.",
+        "Rate the threats: 15 threats in total, each with a plain-English explanation and an R155 Annex 5 category tag, so you learn how the regulation is organised as you go.",
+        'See the risk change live: two sliders per threat, Impact (Negligible to Severe) and Attack Feasibility (Very hard to Easy). A 4×4 risk matrix turns them into Low, Medium or High, and the card\'s border and badge turn green, amber or red as you drag. This is the moment risk "clicks".',
+        "Read the mitigations: Medium and High threats show 1–3 suggested mitigations. Low threats don't, which teaches that low risks can be accepted.",
+        'Check the method: a "How is risk calculated?" panel shows the risk matrix with the current threat\'s cell highlighted.',
+        "Export a PDF: a dated report (TARA_[Component]_[Date].pdf), drawn directly with jsPDF and AutoTable, ready to hand to a manager as a first-pass assessment.",
+        "Small touches: a live summary bar and progress counter, a warning before you leave with unsaved ratings, and a dark/light theme remembered between visits.",
       ],
       roadblocks: [],
       learned: [],
+      note: "TARA Lite is a learning tool for first-pass assessments, not a certified compliance tool.",
     },
   },
   {
@@ -236,7 +253,11 @@ export const projects: Project[] = [
       "OpenAI SDK",
     ],
     links: { code: "", live: "", demo: "" },
-    images: { sketch: "", shipped: "" },
+    images: {
+      sketch: "/collect-flow.png",
+      shipped: "/collect-shipped.png",
+      shippedBg: "#0f1112",
+    },
     caseStudy: {
       problem:
         "Freelancers lose money because chasing late invoices is uncomfortable. They put it off, write messages that are too soft or too harsh, and give in when a client pushes back. Fully automatic collection tools feel risky because one wrong message can damage a client relationship.",

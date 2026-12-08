@@ -29,6 +29,18 @@ function Step({ n, icon, title, children }: { n: number; icon: string; title: st
   );
 }
 
+/** "Title: detail" entries get a bold title. */
+function Titled({ text }: { text: string }) {
+  const at = text.indexOf(": ");
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      <strong className="block">{text.slice(0, at)}</strong>
+      {text.charAt(at + 2).toUpperCase() + text.slice(at + 3)}
+    </>
+  );
+}
+
 const card = "rounded-lg border-2 border-ink bg-paper2 p-4 shadow-[4px_4px_0_var(--line)]";
 
 export default function CaseStudyPage({ params }: PageProps<"/projects/[slug]">) {
@@ -105,8 +117,8 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
         <ul className="grid gap-4 sm:grid-cols-2">
           {cs.features.map((f) => (
             <li key={f} className={`${card} text-base transition hover:-translate-y-1`}>
-              <span className="mr-2 text-accent">★</span>
-              {f}
+              <span className="mr-2 float-left text-accent">★</span>
+              <Titled text={f} />
             </li>
           ))}
         </ul>
@@ -121,15 +133,7 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
                   {k + 1}
                 </span>
                 <span>
-                  {/* "Title: detail" entries get a bold title */}
-                  {r.includes(": ") ? (
-                    <>
-                      <strong className="block">{r.slice(0, r.indexOf(": "))}</strong>
-                      {r.charAt(r.indexOf(": ") + 2).toUpperCase() + r.slice(r.indexOf(": ") + 3)}
-                    </>
-                  ) : (
-                    r
-                  )}
+                  <Titled text={r} />
                 </span>
               </li>
             ))}
@@ -179,6 +183,8 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
           </ul>
         </Step>
       )}
+
+      {cs.note && <p className="pt-6 text-sm italic text-pencil">Disclaimer: {cs.note}</p>}
 
       <nav className="relative mt-10 flex justify-between border-t border-line pt-6 font-semibold">
         <Sticker name="stars" width="clamp(54px,8vw,80px)" rot={-8} className="-top-14 left-[44%] hidden sm:block" />
