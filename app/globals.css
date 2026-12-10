@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Sketchbook mode (light) */
 :root {
   --paper: #f6efe0;
   --paper-2: #efe5cf;
@@ -11,17 +8,6 @@
   --accent: #ea6a1f;
   --line: rgba(31, 29, 26, 0.12);
   --grid: rgba(31, 29, 26, 0.07);
-}
-
-/* Blueprint mode (dark) */
-.dark {
-  --paper: #0f2a4d;
-  --paper-2: #14335c;
-  --ink: #eaf2ff;
-  --pencil: #9fc0ea;
-  --accent: #4fd8f5;
-  --line: rgba(234, 242, 255, 0.18);
-  --grid: rgba(234, 242, 255, 0.08);
 }
 
 @theme inline {

@@ -21,7 +21,7 @@ export default function ContactForm() {
     const message = String(data.get("message") ?? "");
 
     if (!contactEndpoint) {
-      const body = `${message}\n\n— ${name} (${email})`;
+      const body = `${message}\n\nFrom ${name} (${email})`;
       location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
         `Portfolio message from ${name}`,
       )}&body=${encodeURIComponent(body)}`;

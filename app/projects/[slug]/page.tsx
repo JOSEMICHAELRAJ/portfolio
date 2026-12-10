@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: `${p.title} — ${profile.name}`, description: p.pitch } : {};
+  return p ? { title: `${p.title} | ${profile.name}`, description: p.pitch } : {};
 }
 
 function Step({ n, icon, title, children }: { n: number; icon: string; title: string; children: React.ReactNode }) {

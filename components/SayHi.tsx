@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { WaveDetector, HAND_BONES } from "@/lib/wave";
-import { play } from "@/lib/sound";
 import { goToPage } from "@/lib/deck";
 
 type Phase = "ask" | "loading" | "live" | "error";
@@ -12,7 +10,6 @@ type Phase = "ask" | "loading" | "live" | "error";
 const GESTURE_HELP: [string, string][] = [
   ["👋 Wave", "I wave back"],
   ["👍 Thumbs up", "a little thank-you"],
-  ["✌️ Victory", "switch theme"],
   ["☝️ Point up", "back to top"],
   ["🤟 I-love-you", "secret sketch page"],
   ["✊ Fist", "camera off"],
@@ -30,20 +27,14 @@ export default function SayHi({
   onClose: () => void;
 }) {
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
   const video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const raf = useRef(0);
   const cooldown = useRef(0);
-  const themeRef = useRef(resolvedTheme);
   const [phase, setPhase] = useState<Phase>("ask");
   const [waving, setWaving] = useState(false);
   const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    themeRef.current = resolvedTheme;
-  }, [resolvedTheme]);
 
   const stop = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -81,7 +72,6 @@ export default function SayHi({
     setMessage(
       "Hey! 👋 You just used the same kind of tech behind my Sign Language Emergency Communicator.",
     );
-    play("pop");
     window.setTimeout(() => setWaving(false), 3500);
   }, []);
 
@@ -163,11 +153,6 @@ export default function SayHi({
           case "Thumb_Up":
             fire();
             setMessage("💛 Thank you!");
-            play("pop");
-            break;
-          case "Victory":
-            fire(2500);
-            setTheme(themeRef.current === "dark" ? "light" : "dark");
             break;
           case "Pointing_Up":
             fire();

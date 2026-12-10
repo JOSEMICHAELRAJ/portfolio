@@ -8,7 +8,6 @@ import {
   useSyncExternalStore,
 } from "react";
 import { profile } from "@/content/portfolio";
-import { play } from "@/lib/sound";
 import {
   atDeckStart,
   deckIdleMs,
@@ -124,7 +123,6 @@ export default function Cover({ skip }: { skip: boolean }) {
     if (eff !== "closed") return;
     setPhase("opening");
     setUntied(true);
-    play("page");
     window.setTimeout(() => setLeatherUp(true), UNTIE_MS);
     window.setTimeout(() => setPhase("photo"), UNTIE_MS + FLIP_MS);
   }, [eff]);
@@ -134,7 +132,6 @@ export default function Cover({ skip }: { skip: boolean }) {
     if (eff !== "photo") return;
     setPhase("turning");
     setPhotoUp(true);
-    play("page");
     window.setTimeout(() => {
       wasOpened = true;
       setPhase("open");
@@ -148,7 +145,6 @@ export default function Cover({ skip }: { skip: boolean }) {
     setPhase("closing");
     setPhotoUp(true); // mount already flipped up...
     requestAnimationFrame(() => requestAnimationFrame(() => setPhotoUp(false))); // ...then swing down
-    play("page");
     window.setTimeout(() => {
       wasOpened = false;
       setPhase("photo");
@@ -164,7 +160,6 @@ export default function Cover({ skip }: { skip: boolean }) {
     requestAnimationFrame(() =>
       requestAnimationFrame(() => setLeatherUp(false)),
     ); // ...then swing shut
-    play("page");
     window.setTimeout(() => {
       setPhase("closed");
       window.setTimeout(() => setUntied(false), 150);

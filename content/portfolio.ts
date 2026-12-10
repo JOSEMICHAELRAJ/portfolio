@@ -1,5 +1,4 @@
 // All portfolio content lives here. Edit this file, not the components.
-// Anything marked TODO is a placeholder waiting for your real material.
 
 export const profile = {
   name: "Jose Michael Raj D",
@@ -73,8 +72,8 @@ export type Project = {
     problem: string;
     approach: string[];
     features: string[];
-    roadblocks: string[]; // TODO: add your real roadblocks
-    learned: string[]; // TODO: add what you learned
+    roadblocks: string[];
+    learned: string[];
     note?: string; // small print at the end of the case study
   };
 };
@@ -286,7 +285,6 @@ export const projects: Project[] = [
         "The model can't have the final say: fixed rules in code can turn a PROMOTE into a HOLD.",
         "LLM outages: if the model is down or not configured, approvals and payments still go through, and the response includes a hearingError.",
         "Checking limits needs concrete terms: the agent extracts numbers from the client's message and never auto-sends a negotiation reply without them.",
-        "New Next.js 16 APIs: APIs and file structure had changed, so I worked from the docs that ship with the package instead of older habits.",
       ],
       learned: ["The model argues, the code decides."],
     },
@@ -320,7 +318,6 @@ export const certifications = [
   "Fundamentals of Statistics and Visualization in Python",
 ];
 
-/** TODO: add design samples you are allowed to show, e.g. { src: "/design/post1.jpg", caption: "Festival post" } */
 export const designs: { src: string; caption: string }[] = [
   {
     src: "/designs/merry-christmas.jpg",
@@ -347,12 +344,11 @@ export const now = {
   listening: "Ravyn Lenae – Love Me Not (feat. Rex Orange County)",
 };
 
-/** TODO: add tracks, e.g. { title: "Song", artist: "Artist", url: "https://..." } */
 export const playlist: { title: string; artist: string; url?: string }[] = [
   { title: "Love Me Not (feat. Rex Orange County)", artist: "Ravyn Lenae" },
 ];
 
-/** TODO: add personal sketches for the secret /sketches page. */
+/** Personal sketches for the /sketches page. */
 export const sketches: { src: string; caption: string }[] = [];
 
 export const nav = [

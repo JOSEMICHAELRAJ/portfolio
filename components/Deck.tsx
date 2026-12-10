@@ -9,7 +9,6 @@ import {
   type ReactNode,
 } from "react";
 import { deckActive, freshGesture, markDeckActivity } from "@/lib/deck";
-import { play } from "@/lib/sound";
 
 export type DeckPage = { id: string; label: string; node: ReactNode };
 
@@ -58,7 +57,6 @@ export default function Deck({
       lock.current =
         performance.now() + TURN_MS + Math.abs(target - from) * STAGGER_MS;
       markDeckActivity();
-      if (!instantly) play("page");
       const el = els.current[target];
       if (el) el.scrollTop = 0;
       history.replaceState(

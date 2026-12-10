@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { play } from "@/lib/sound";
 
 /** Type "sketch" or press H anywhere (outside inputs) for a surprise. */
 export default function Easter() {
@@ -18,7 +17,6 @@ export default function Easter() {
     const fire = (msg: string) => {
       setBall((n) => n + 1);
       setToast(msg);
-      play("pop");
       window.setTimeout(() => setToast(""), 2600);
     };
 

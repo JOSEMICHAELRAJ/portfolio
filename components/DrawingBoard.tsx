@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { play } from "@/lib/sound";
 
 const KEY = "guest-sketches";
 const listeners = new Set<() => void>();
@@ -68,7 +67,6 @@ export default function DrawingBoard() {
     if (history.current.length > 20) history.current.shift();
     drawing.current = true;
     last.current = pos(e);
-    play("scratch");
   };
 
   const move = (e: React.PointerEvent) => {
@@ -106,7 +104,6 @@ export default function DrawingBoard() {
 
   const pin = () => {
     if (!hasInk) return;
-    play("page");
     save([...gallery, ref.current!.toDataURL("image/jpeg", 0.6)]);
     clear();
   };

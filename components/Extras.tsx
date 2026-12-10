@@ -121,7 +121,7 @@ export function GitHubActivity() {
                 {r.name} ↗
               </a>
               <span className="ml-2 font-mono text-xs text-pencil">
-                {r.language ?? "—"} · pushed {new Date(r.pushed_at).toLocaleDateString()}
+                {r.language ?? "-"} · pushed {new Date(r.pushed_at).toLocaleDateString()}
               </span>
               {r.description && <p className="text-sm text-pencil">{r.description}</p>}
             </li>

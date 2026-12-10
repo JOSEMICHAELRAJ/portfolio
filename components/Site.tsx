@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import { useTheme } from "next-themes";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   profile,
   skills,
@@ -18,13 +11,6 @@ import {
   nav,
   projectUsesSkill,
 } from "@/content/portfolio";
-import {
-  getSound,
-  getSoundServer,
-  play,
-  setSound,
-  subscribeSound,
-} from "@/lib/sound";
 import { Reveal, RoughBox, Note } from "./sketch";
 import PencilTrail from "./PencilTrail";
 import { Sticker } from "./Stickers";
@@ -97,18 +83,10 @@ function Tag({
 }
 
 export default function Site() {
-  const { resolvedTheme, setTheme } = useTheme();
   const [express, setExpress] = useState(false);
   const [palette, setPalette] = useState(false);
   const [wave, setWave] = useState(false);
   const [focusSkill, setFocusSkill] = useState<string | null>(null);
-
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  const sound = useSyncExternalStore(subscribeSound, getSound, getSoundServer);
 
   useEffect(() => {
     document.body.classList.toggle("express", express);
@@ -131,19 +109,13 @@ export default function Site() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const dark = mounted && resolvedTheme === "dark";
-  const toggleTheme = useCallback(
-    () => setTheme(dark ? "light" : "dark"),
-    [dark, setTheme],
-  );
   const toggleExpress = useCallback(() => setExpress((v) => !v), []);
-  const toggleSound = useCallback(() => setSound(!getSound()), []);
   const openWave = useCallback(() => setWave(true), []);
   const closeWave = useCallback(() => setWave(false), []);
 
   const actions = useMemo(
-    () => ({ toggleTheme, toggleExpress, toggleSound, openWave }),
-    [toggleTheme, toggleExpress, toggleSound, openWave],
+    () => ({ toggleExpress, openWave }),
+    [toggleExpress, openWave],
   );
 
   const btn =
@@ -170,7 +142,6 @@ export default function Site() {
               <a
                 key={n.id}
                 href={`#${n.id}`}
-                onClick={() => play("page")}
                 className="text-pencil transition hover:text-ink"
               >
                 {n.label}
@@ -186,27 +157,12 @@ export default function Site() {
               Ctrl K
             </button>
             <button
-              onClick={toggleSound}
-              aria-pressed={sound}
-              className={btn}
-              title="Sound effects (off by default)"
-            >
-              {sound ? "🔊" : "🔇"}
-            </button>
-            <button
               onClick={toggleExpress}
               aria-pressed={express}
               className={btn}
               title="Plain, fast summary"
             >
               {express ? "Sketch view" : "⚡ Express"}
-            </button>
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle sketchbook / blueprint mode"
-              className={btn}
-            >
-              {dark ? "☀ Sketchbook" : "☾ Blueprint"}
             </button>
           </div>
         </div>

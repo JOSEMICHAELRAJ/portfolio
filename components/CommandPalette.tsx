@@ -14,7 +14,7 @@ export default function CommandPalette({
 }: {
   open: boolean;
   setOpen: (v: boolean) => void;
-  actions: { toggleTheme: () => void; toggleExpress: () => void; toggleSound: () => void; openWave: () => void };
+  actions: { toggleExpress: () => void; openWave: () => void };
 }) {
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -49,9 +49,7 @@ export default function CommandPalette({
         run: () => router.push(`/projects/${p.slug}`),
       })),
       { label: "Say hi in sign (webcam wave)", hint: "feature", run: actions.openWave },
-      { label: "Toggle Sketchbook / Blueprint mode", hint: "theme", run: actions.toggleTheme },
       { label: "Toggle Express view", hint: "view", run: actions.toggleExpress },
-      { label: "Toggle sound effects", hint: "sound", run: actions.toggleSound },
       { label: "Download resume", hint: "action", run: () => window.open(profile.resume, "_blank") },
       { label: "Send an email", hint: "action", run: () => (location.href = `mailto:${profile.email}`) },
       { label: "Open GitHub", hint: "link", run: () => window.open(profile.github, "_blank") },
