@@ -42,7 +42,6 @@ export default function CommandPalette({
     const go = (id: string) => () => goToPage(id);
     return [
       ...nav.map((n) => ({ label: `Go to ${n.label}`, hint: "section", run: go(n.id) })),
-      { label: "Go to Draw on the canvas", hint: "section", run: go("canvas") },
       ...projects.map((p) => ({
         label: `Open case study: ${p.short}`,
         hint: "project",

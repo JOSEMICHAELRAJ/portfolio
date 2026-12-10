@@ -18,7 +18,6 @@ import Cover from "./Cover";
 import Deck from "./Deck";
 import DesignBooklet from "./DesignBooklet";
 import ProjectBooklet from "./ProjectBooklet";
-import DrawingBoard from "./DrawingBoard";
 import CommandPalette from "./CommandPalette";
 import Easter from "./Easter";
 import SayHi from "./SayHi";
@@ -444,26 +443,6 @@ export default function Site() {
                     </div>
                   </Reveal>
                 </div>
-              </section>
-            ),
-          },
-          {
-            id: "canvas",
-            label: "Canvas",
-            node: (
-              <section className="relative py-4">
-                <Sticker
-                  name="butterfly"
-                  width="clamp(80px,9vw,116px)"
-                  rot={-9}
-                  className="right-[3%] top-8 hidden sm:block"
-                />
-                <SectionTitle kicker="the easel is yours">
-                  Draw on the canvas
-                </SectionTitle>
-                <Reveal>
-                  <DrawingBoard />
-                </Reveal>
               </section>
             ),
           },
